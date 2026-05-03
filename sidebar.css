@@ -1,0 +1,316 @@
+/* =============================================
+   StudyThread — sidebar.css
+   Now contains only inline UI styles (no sidebar panel)
+   ============================================= */
+
+/* ── Anchor underline span ───────────────────────────────────────────────── */
+.st-anchor-span {
+  border-bottom: 2px solid #F59E0B;
+  display: inline;
+  border-radius: 1px;
+}
+
+/* ── Bookmark icon ───────────────────────────────────────────────────────── */
+.st-bookmark-icon {
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 2px;
+  display: inline;
+  user-select: none;
+  vertical-align: middle;
+  line-height: 1;
+  transition: transform 0.15s, opacity 0.15s;
+  opacity: 0.85;
+}
+.st-bookmark-icon:hover {
+  transform: scale(1.25);
+  opacity: 1;
+}
+
+/* ── Floating card ───────────────────────────────────────────────────────── */
+#st-floating-card {
+  position: fixed;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  width: 220px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.25);
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: st-card-in 0.15s ease;
+}
+@keyframes st-card-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+#st-floating-card .st-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  gap: 6px;
+}
+#st-floating-card .st-card-anchor-text {
+  font-weight: 700;
+  color: #f9e2af;
+  font-size: 12px;
+  flex: 1;
+  word-break: break-word;
+}
+#st-floating-card .st-card-close {
+  background: none;
+  border: none;
+  color: #585b70;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+#st-floating-card .st-card-close:hover { color: #cdd6f4; }
+
+#st-floating-card .st-card-topic {
+  display: inline-block;
+  background: #313244;
+  color: #cba6f7;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin-bottom: 7px;
+  letter-spacing: 0.2px;
+}
+
+#st-floating-card .st-card-question {
+  color: #a6adc8;
+  font-size: 11px;
+  font-style: italic;
+  margin-bottom: 9px;
+  line-height: 1.4;
+}
+#st-floating-card .st-card-pending {
+  color: #585b70;
+  font-size: 11px;
+  font-style: italic;
+  margin-bottom: 9px;
+}
+
+/* ── Textarea inside card ────── */
+#st-question-input {
+  width: 100%;
+  background: #2a2a3e;
+  color: #cdd6f4;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: none;
+  margin-bottom: 7px;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+#st-question-input:focus {
+  border-color: #7c6ff7;
+}
+#st-question-input::placeholder {
+  color: #585b70;
+}
+
+/* ── Waiting / spinner state ─── */
+#st-floating-card .st-card-waiting {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #a6adc8;
+  margin-bottom: 9px;
+}
+.st-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #444;
+  border-top-color: #7c6ff7;
+  border-radius: 50%;
+  animation: st-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes st-spin {
+  to { transform: rotate(360deg); }
+}
+
+#st-floating-card .st-card-btn {
+  display: block;
+  width: 100%;
+  background: #1e66f5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: background 0.2s, transform 0.1s;
+  margin-bottom: 7px;
+}
+#st-floating-card .st-card-btn:hover   { background: #1650cc; }
+#st-floating-card .st-card-btn:active  { transform: scale(0.97); }
+
+#st-floating-card .st-card-btn-delete {
+  display: block;
+  width: 100%;
+  background: none;
+  color: #585b70;
+  border: 1px solid #313244;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+#st-floating-card .st-card-btn-delete:hover {
+  color: #f38ba8;
+  border-color: #f38ba8;
+  background: #1c0b10;
+}
+
+/* ── Return pill — amber, injected at top of answer message ─────────────── */
+.st-return-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #1c1200;
+  color: #fbbf24;
+  border: 1px solid #d97706;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+  user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+}
+.st-return-pill:hover {
+  background: #2d1f00;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+}
+
+/* ── "💾 Save Answer" fixed pill — green, bottom-center of screen ────────── */
+#st-save-answer-pill {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99999;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(22,163,74,0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  animation: st-pill-bounce 0.4s ease;
+  white-space: nowrap;
+}
+#st-save-answer-pill:hover {
+  background: #15803d;
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+#st-save-answer-pill:active {
+  transform: translateX(-50%) scale(0.97);
+}
+@keyframes st-pill-bounce {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── STATE 3 nav row — side by side buttons ──────────────────────────────── */
+.st-card-nav-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0;
+}
+.st-card-nav-row .st-card-btn {
+  flex: 1;
+  margin-bottom: 7px;
+}
+.st-card-btn-source {
+  background: #78350f !important;
+  color: #fde68a !important;
+}
+.st-card-btn-source:hover {
+  background: #92400e !important;
+}
+
+/* ── STATE 2 waiting note ────────────────────────────────────────────────── */
+#st-floating-card .st-card-waiting-note {
+  font-size: 11px;
+  color: #a6adc8;
+  line-height: 1.5;
+  margin-bottom: 9px;
+  padding: 7px 8px;
+  background: #2a2a3e;
+  border-radius: 6px;
+  border-left: 3px solid #7c6ff7;
+}
+
+/* ── Selection popup ─────────────────────────────────────────────────────── */
+#st-selection-popup {
+  position: fixed;
+  z-index: 2147483646;
+  background: #1e1e2e;
+  border: 1px solid #313244;
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: st-popup-in 0.15s ease;
+}
+@keyframes st-popup-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+#st-selection-popup .st-popup-label {
+  font-size: 11px;
+  color: #a6adc8;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+#st-save-anchor-btn {
+  background: #1e66f5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+#st-save-anchor-btn:hover { background: #1650cc; }
